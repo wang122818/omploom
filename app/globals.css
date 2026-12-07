@@ -115,7 +115,11 @@ html.omp :focus-visible {
    the omp theme so the warm themes keep their system/serif identity. */
 html.omp,
 html.omp body {
-  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  /* omp prefixes session titles with Nerd Font private-use glyphs (for
+     example U+F03D7). Without an explicit Nerd Font in the stack, browsers
+     have no fallback for that range and draw tofu boxes; Latin text still
+     resolves to Geist. */
+  font-family: var(--font-geist), "JetBrainsMono NF", "JetBrainsMono Nerd Font", "Symbols Nerd Font", ui-sans-serif, system-ui, sans-serif;
 }
 html.omp {
   --font-mono: var(--font-jb-mono), "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
@@ -636,7 +640,7 @@ html, body {
   overflow: hidden;
   background: var(--bg);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'JetBrainsMono NF', 'JetBrainsMono Nerd Font', 'Symbols Nerd Font', Roboto, sans-serif;
   font-size: 14px;
   overscroll-behavior: none;
 }
