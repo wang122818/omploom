@@ -83,7 +83,6 @@ const RightPanel = dynamic(() => import("./RightPanel").then((m) => m.RightPanel
 });
 
 const TOOL_CALLS_COLLAPSED_STORAGE_KEY = "omp-loom:tool-calls-collapsed";
-const PROVIDER_USAGE_VISIBLE_STORAGE_KEY = "omp-loom:provider-usage-visible";
 const NATIVE_SELECT_ALL_STORAGE_KEY = "omp-loom:scope-native-select-all";
 const EMPTY_DOT_GRID_STORAGE_KEY = "omp-loom:empty-dot-grid";
 
@@ -142,7 +141,6 @@ export function AppShell() {
   const [mobileSidebarReady, setMobileSidebarReady] = useState(false);
   const [sidebarWidth, setSidebarWidth] = useState<number>(SIDEBAR_DEFAULT_WIDTH);
   const [toolCallsDefaultCollapsed, setToolCallsDefaultCollapsed] = useState(true);
-  const [providerUsageVisible, setProviderUsageVisible] = useState(true);
   const [scopeNativeSelectAll, setScopeNativeSelectAll] = useState(false);
   const [emptyDotGridEnabled, setEmptyDotGridEnabled] = useState(true);
   const [sidebarResizing, setSidebarResizing] = useState(false);
@@ -155,7 +153,6 @@ export function AppShell() {
     setSidebarWidth(loadSidebarWidth());
     try {
       setToolCallsDefaultCollapsed(window.localStorage.getItem(TOOL_CALLS_COLLAPSED_STORAGE_KEY) !== "false");
-      setProviderUsageVisible(window.localStorage.getItem(PROVIDER_USAGE_VISIBLE_STORAGE_KEY) !== "false");
       setScopeNativeSelectAll(window.localStorage.getItem(NATIVE_SELECT_ALL_STORAGE_KEY) === "true");
       setEmptyDotGridEnabled(window.localStorage.getItem(EMPTY_DOT_GRID_STORAGE_KEY) !== "false");
     } catch {
@@ -166,14 +163,6 @@ export function AppShell() {
     setToolCallsDefaultCollapsed(collapsed);
     try {
       window.localStorage.setItem(TOOL_CALLS_COLLAPSED_STORAGE_KEY, String(collapsed));
-    } catch {
-      // The preference still applies for this page load.
-    }
-  }, []);
-  const handleProviderUsageVisibleChange = useCallback((visible: boolean) => {
-    setProviderUsageVisible(visible);
-    try {
-      window.localStorage.setItem(PROVIDER_USAGE_VISIBLE_STORAGE_KEY, String(visible));
     } catch {
       // The preference still applies for this page load.
     }
@@ -1531,7 +1520,6 @@ export function AppShell() {
       onWorkspaceOptionsChange={handleWorkspaceOptionsChange}
       addProjectOpen={addProjectOpen}
       setAddProjectOpen={setAddProjectOpen}
-      usageVisible={providerUsageVisible}
       settingsOpen={Boolean(settingsTab)}
       onOpenSettings={() => { setUsageOpen(false); setTasksOpen(false); setSettingsTab((prev) => prev ? null : "general"); }}
       onOpenUsage={() => { setSettingsTab(null); setTasksOpen(false); setUsageOpen((prev) => !prev); }}
@@ -1721,8 +1709,6 @@ export function AppShell() {
             activeTab={settingsTab}
             toolCallsDefaultCollapsed={toolCallsDefaultCollapsed}
             onToolCallsDefaultCollapsedChange={handleToolCallsDefaultCollapsedChange}
-            providerUsageVisible={providerUsageVisible}
-            onProviderUsageVisibleChange={handleProviderUsageVisibleChange}
             scopeNativeSelectAll={scopeNativeSelectAll}
             onScopeNativeSelectAllChange={handleScopeNativeSelectAllChange}
             emptyDotGridEnabled={emptyDotGridEnabled}
